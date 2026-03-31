@@ -1,0 +1,1100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Ndumiso Ndawonde · Interactive IT Adventure</title>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Quicksand:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Quicksand', sans-serif;
+      background: linear-gradient(135deg, #0a0f1e 0%, #1a1035 50%, #0f172a 100%);
+      color: #e2e8f0;
+      scroll-behavior: smooth;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: 
+        radial-gradient(2px 2px at 15% 30%, #facc15, transparent),
+        radial-gradient(3px 3px at 75% 60%, #a855f7, transparent),
+        radial-gradient(1px 1px at 45% 85%, #06b6d4, transparent);
+      background-size: 200px 200px;
+      background-repeat: repeat;
+      opacity: 0.4;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .container {
+      max-width: 1300px;
+      margin: 0 auto;
+      padding: 1.5rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.95), rgba(30, 27, 75, 0.95));
+      border-radius: 2rem;
+      padding: 2rem;
+      margin-bottom: 2rem;
+      border: 2px solid #facc15;
+      backdrop-filter: blur(10px);
+    }
+
+    .hero-flex {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .hero-text h1 {
+      font-size: 2.8rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #facc15, #a855f7, #06b6d4);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .badge-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      margin: 1rem 0;
+    }
+
+    .game-badge {
+      background: rgba(250, 204, 21, 0.2);
+      border: 1px solid #facc15;
+      border-radius: 30px;
+      padding: 0.4rem 1rem;
+      font-size: 0.7rem;
+      font-weight: 600;
+    }
+
+    .avatar {
+      text-align: center;
+      background: rgba(168, 85, 247, 0.2);
+      border-radius: 1.5rem;
+      padding: 1rem;
+    }
+
+    .avatar i {
+      font-size: 4rem;
+      color: #facc15;
+    }
+
+    .card {
+      background: rgba(30, 41, 59, 0.85);
+      backdrop-filter: blur(10px);
+      border-radius: 1.5rem;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      border: 1px solid rgba(168, 85, 247, 0.4);
+      transition: transform 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+    }
+
+    h2 {
+      font-size: 1.5rem;
+      margin-bottom: 1.2rem;
+      border-left: 4px solid #facc15;
+      padding-left: 1rem;
+    }
+
+    .story-bubble {
+      background: linear-gradient(135deg, #1e293b, #2d1b3a);
+      border-radius: 1.5rem;
+      padding: 1.5rem;
+      position: relative;
+      border-left: 8px solid #facc15;
+      margin-bottom: 1rem;
+    }
+
+    .facts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .fact-card {
+      background: rgba(6, 182, 212, 0.15);
+      border-radius: 1rem;
+      padding: 1rem;
+      text-align: center;
+      border: 1px solid #06b6d4;
+    }
+
+    .fact-card i {
+      font-size: 2rem;
+      color: #facc15;
+      margin-bottom: 0.5rem;
+    }
+
+    /* SKILL TREE */
+    .skill-tree-container {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .skill-item {
+      background: #0f172a;
+      border-radius: 1rem;
+      overflow: hidden;
+    }
+
+    .skill-header {
+      padding: 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      background: #1e293b;
+    }
+
+    .skill-header.locked {
+      background: #0f172a;
+      opacity: 0.9;
+    }
+
+    .skill-header.unlocked {
+      background: linear-gradient(90deg, #1e293b, #2d3b4f);
+    }
+
+    .skill-name {
+      font-weight: bold;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .unlock-btn {
+      background: #facc15;
+      border: none;
+      padding: 0.5rem 1.2rem;
+      border-radius: 25px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.2s;
+      color: #0f172a;
+      font-family: inherit;
+    }
+
+    .unlock-btn:hover {
+      transform: scale(1.05);
+      background: #ffd966;
+    }
+
+    .unlock-btn.unlocked {
+      background: #22c55e;
+      cursor: default;
+    }
+
+    .unlock-btn.unlocked:hover {
+      transform: none;
+    }
+
+    .skill-details {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.5s ease;
+      background: #1e293b;
+    }
+
+    .skill-details.show {
+      max-height: 500px;
+      padding: 1rem;
+    }
+
+    .skill-list {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    .skill-list li {
+      padding: 0.4rem 0;
+      border-bottom: 1px solid #334155;
+    }
+
+    /* QUEST LOG */
+    .quest-container {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .quest-card {
+      background: #0f172a;
+      border-radius: 1rem;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .quest-header {
+      padding: 1rem;
+      background: #1e293b;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+    }
+
+    .quest-title {
+      font-weight: bold;
+      font-size: 1rem;
+    }
+
+    .quest-date {
+      font-size: 0.7rem;
+      background: #facc15;
+      color: #0f172a;
+      padding: 0.2rem 0.8rem;
+      border-radius: 20px;
+    }
+
+    .quest-status {
+      font-size: 0.7rem;
+      padding: 0.2rem 0.8rem;
+      border-radius: 20px;
+    }
+
+    .status-active {
+      background: #06b6d4;
+    }
+
+    .status-complete {
+      background: #22c55e;
+    }
+
+    .complete-quest-btn {
+      background: #22c55e;
+      border: none;
+      padding: 0.3rem 1rem;
+      border-radius: 20px;
+      font-weight: bold;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.2s;
+    }
+
+    .complete-quest-btn:hover {
+      transform: scale(1.05);
+      background: #3b82f6;
+    }
+
+    .complete-quest-btn.disabled {
+      background: #475569;
+      cursor: not-allowed;
+      opacity: 0.6;
+    }
+
+    .complete-quest-btn.disabled:hover {
+      transform: none;
+    }
+
+    .quest-body {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease;
+    }
+
+    .quest-body.open {
+      max-height: 400px;
+      padding: 1rem;
+    }
+
+    .quest-body ul {
+      padding-left: 1.5rem;
+    }
+
+    .quest-body li {
+      margin: 0.5rem 0;
+    }
+
+    /* STATS */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .stat-box {
+      background: #0f172a;
+      border-radius: 1rem;
+      padding: 1rem;
+      text-align: center;
+    }
+
+    .stat-number {
+      font-size: 2rem;
+      font-weight: bold;
+      color: #facc15;
+    }
+
+    .progress-bar {
+      height: 8px;
+      background: #334155;
+      border-radius: 10px;
+      margin-top: 0.5rem;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #facc15, #a855f7);
+      width: 0%;
+      transition: width 1s ease;
+      border-radius: 10px;
+    }
+
+    .badges-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      margin-top: 1rem;
+    }
+
+    .badge-item {
+      background: rgba(250, 204, 21, 0.15);
+      border: 1px solid #facc15;
+      border-radius: 40px;
+      padding: 0.5rem 1rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1rem;
+    }
+
+    .info-box {
+      background: #0f172a;
+      border-radius: 1rem;
+      padding: 1rem;
+    }
+
+    .info-box h3 {
+      color: #facc15;
+      margin-bottom: 0.8rem;
+    }
+
+    .info-box ul {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    .info-box li {
+      padding: 0.4rem 0;
+    }
+
+    .xp-display {
+      background: linear-gradient(135deg, #facc15, #a855f7);
+      display: inline-block;
+      padding: 0.3rem 1rem;
+      border-radius: 30px;
+      font-weight: bold;
+      color: #0f172a;
+      margin-left: 1rem;
+    }
+
+    .reaction-area {
+      text-align: center;
+      padding: 1.5rem;
+      background: rgba(0, 0, 0, 0.3);
+      border-radius: 1rem;
+    }
+
+    .reaction-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .reaction-btn {
+      background: #1e293b;
+      border: none;
+      font-size: 2rem;
+      padding: 0.5rem 1rem;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .reaction-btn:hover {
+      transform: scale(1.2);
+      background: #facc15;
+    }
+
+    .controller-section {
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      margin: 1rem 0;
+    }
+
+    .controller-link {
+      background: linear-gradient(135deg, #1e293b, #0f172a);
+      border: 2px solid #facc15;
+      border-radius: 60px;
+      padding: 0.8rem 1.8rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.8rem;
+      text-decoration: none;
+      color: white;
+      font-weight: bold;
+      transition: all 0.2s;
+    }
+
+    .controller-link:hover {
+      transform: scale(1.05);
+      background: #facc15;
+      color: #0f172a;
+    }
+
+    .floating-emoji {
+      position: fixed;
+      pointer-events: none;
+      font-size: 2rem;
+      animation: floatUp 1s ease-out forwards;
+      z-index: 1000;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-100px);
+        opacity: 0;
+      }
+    }
+
+    .notification {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      padding: 12px 20px;
+      border-radius: 12px;
+      z-index: 1000;
+      animation: slideIn 0.3s ease;
+    }
+
+    @keyframes slideIn {
+      from {
+        transform: translateX(100%);
+        opacity: 0;
+      }
+      to {
+        transform: translateX(0);
+        opacity: 1;
+      }
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem;
+      border-top: 1px solid rgba(250, 204, 21, 0.3);
+      margin-top: 2rem;
+    }
+
+    @media (max-width: 700px) {
+      .hero-text h1 { font-size: 1.8rem; }
+      .container { padding: 1rem; }
+      .skill-header { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-flex">
+      <div class="hero-text">
+        <h1>NDUMISO NDAWONDE</h1>
+        <p style="font-size: 1.1rem; margin: 0.5rem 0;">⚡ IT Specialist | Cloud Networking • Cybersecurity • Enterprise Support</p>
+        <div class="badge-container">
+          <span class="game-badge">🎮 IT Specialist</span>
+          <span class="game-badge">🏆 Top Performer 2025</span>
+          <span class="game-badge">⚡ 2+ Years EXP</span>
+          <span class="game-badge">🚀 6-Month Promotion</span>
+          <span class="game-badge">📍 Durban, South Africa</span>
+        </div>
+        <div style="margin-top: 1rem; font-size: 0.9rem;">
+          <i class="fas fa-envelope"></i> ndu.workmail@gmail.com &nbsp;|&nbsp;
+          <i class="fas fa-phone"></i> +27 (68) 737-3936
+        </div>
+      </div>
+      <div class="avatar">
+        <i class="fas fa-user-astronaut"></i>
+        <div style="font-family: 'Press Start 2P', monospace; font-size: 0.6rem; margin-top: 0.5rem;">IT ADVENTURER</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STORY -->
+  <div class="story-bubble">
+    <i class="fas fa-quote-left" style="color: #facc15; font-size: 1.5rem; margin-right: 0.5rem;"></i>
+    <p style="line-height: 1.7;">When I was young, I wanted to be a doctor… or a pilot. The usual childhood career choices when you don't fully understand how much maths is involved. Somewhere along the way, I realised two things: <strong>I don't like blood</strong>, and <strong>I'd rather troubleshoot systems than airplanes mid-air</strong>. That's how IT found me — or maybe how I found IT. What started as curiosity about how things work turned into a career in enterprise IT support, network provisioning, and infrastructure operations. I've worked in SLA-driven environments where downtime is not a suggestion, it's a crisis. Calm under pressure? Definitely. Especially when the ticket queue says "High Priority." What makes me different is consistency. Whether it's a routine request or a high-priority outage, I bring the same focus, accountability, and ownership to every task. Reliable systems start with reliable people. Today, I'm focused on growing within Systems, Network, and Infrastructure roles where I can contribute technical expertise, improve operational efficiency, and help build resilient environments. <strong style="color: #facc15;">Still curious. Still learning. Still choosing servers over stethoscopes.</strong> Let's connect.</p>
+  </div>
+
+  <!-- FUN FACTS -->
+  <div class="facts-grid">
+    <div class="fact-card"><i class="fas fa-heartbeat"></i><br><strong>Former Doctor Dreamer</strong><br>🩺 Almost studied medicine</div>
+    <div class="fact-card"><i class="fas fa-plane"></i><br><strong>Would-be Pilot</strong><br>✈️ Loved the sky</div>
+    <div class="fact-card"><i class="fas fa-server"></i><br><strong>Chose Servers</strong><br>💻 No blood, no altitude</div>
+    <div class="fact-card"><i class="fas fa-tachometer-alt"></i><br><strong>95%+ SLA</strong><br>📊 Reliability champion</div>
+    <div class="fact-card"><i class="fas fa-ticket-alt"></i><br><strong>30+ Tickets/Day</strong><br>⚡ High-volume resolver</div>
+  </div>
+
+  <!-- SKILL TREE -->
+  <div class="card">
+    <h2><i class="fas fa-code-branch"></i> Skill Tree 🌳 <span id="xpDisplay" class="xp-display">⭐ XP: 0</span></h2>
+    <p style="margin-bottom: 1rem;">✨ <strong>How to play:</strong> Click on any quest below to view details and earn +15 XP each! Use XP to unlock skills and reveal hidden details!</p>
+    <div class="skill-tree-container" id="skillTree">
+      <div class="skill-item" data-skill="ad" data-xp="20">
+        <div class="skill-header locked" id="skill-ad-header">
+          <div class="skill-name"><i class="fas fa-lock"></i> 🔒 Active Directory & Identity Management</div>
+          <button class="unlock-btn" data-skill="ad">🔓 Unlock (20 XP)</button>
+        </div>
+        <div class="skill-details" id="skill-ad-details">
+          <ul class="skill-list">
+            <li>✅ Active Directory Administration</li>
+            <li>✅ User Provisioning & Deprovisioning</li>
+            <li>✅ Group Policy Management (GPO)</li>
+            <li>✅ Access Control & Permissions</li>
+            <li>✅ Windows Server 2016/2019/2022</li>
+            <li>✅ Windows 10/11 Enterprise Support</li>
+          </ul>
+        </div>
+      </div>
+      <div class="skill-item" data-skill="net" data-xp="25">
+        <div class="skill-header locked" id="skill-net-header">
+          <div class="skill-name"><i class="fas fa-lock"></i> 🔒 Networking & Infrastructure</div>
+          <button class="unlock-btn" data-skill="net">🔓 Unlock (25 XP)</button>
+        </div>
+        <div class="skill-details" id="skill-net-details">
+          <ul class="skill-list">
+            <li>✅ TCP/IP, DNS, DHCP Configuration</li>
+            <li>✅ LAN/WAN Architecture</li>
+            <li>✅ VPN Remote Access (IPsec, SSL)</li>
+            <li>✅ Fiber & DSL Technologies</li>
+            <li>✅ Network Troubleshooting (Wireshark)</li>
+            <li>✅ Router/Switch Configuration Basics</li>
+          </ul>
+        </div>
+      </div>
+      <div class="skill-item" data-skill="cloud" data-xp="15">
+        <div class="skill-header locked" id="skill-cloud-header">
+          <div class="skill-name"><i class="fas fa-lock"></i> 🔒 Cloud & Enterprise Platforms</div>
+          <button class="unlock-btn" data-skill="cloud">🔓 Unlock (15 XP)</button>
+        </div>
+        <div class="skill-details" id="skill-cloud-details">
+          <ul class="skill-list">
+            <li>✅ Microsoft 365 (Exchange, Teams, SharePoint)</li>
+            <li>✅ Remote Desktop Services</li>
+            <li>✅ Azure Fundamentals (AZ-900 - In Progress)</li>
+            <li>✅ OneDrive & SharePoint Administration</li>
+            <li>✅ Intune Basics</li>
+          </ul>
+        </div>
+      </div>
+      <div class="skill-item" data-skill="itsm" data-xp="20">
+        <div class="skill-header locked" id="skill-itsm-header">
+          <div class="skill-name"><i class="fas fa-lock"></i> 🔒 ITSM & Security Operations</div>
+          <button class="unlock-btn" data-skill="itsm">🔓 Unlock (20 XP)</button>
+        </div>
+        <div class="skill-details" id="skill-itsm-details">
+          <ul class="skill-list">
+            <li>✅ Incident Management (ITIL Framework)</li>
+            <li>✅ SLA Monitoring & Compliance (95%+)</li>
+            <li>✅ Root Cause Analysis</li>
+            <li>✅ Escalation Handling & Crisis Management</li>
+            <li>✅ Endpoint Security (Defender)</li>
+            <li>✅ Identity & Access Management</li>
+            <li>✅ Security Awareness Training</li>
+          </ul>
+        </div>
+      </div>
+      <div class="skill-item" data-skill="tools" data-xp="10">
+        <div class="skill-header locked" id="skill-tools-header">
+          <div class="skill-name"><i class="fas fa-lock"></i> 🔒 Tools & Scripting</div>
+          <button class="unlock-btn" data-skill="tools">🔓 Unlock (10 XP)</button>
+        </div>
+        <div class="skill-details" id="skill-tools-details">
+          <ul class="skill-list">
+            <li>✅ Python (Basic Scripting)</li>
+            <li>✅ PowerShell Automation</li>
+            <li>✅ Technical Documentation</li>
+            <li>✅ ITSM Tools (ServiceNow, Jira)</li>
+            <li>✅ Process Automation & Optimization</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <p style="margin-top: 1rem; font-size: 0.8rem; text-align: center;">💡 <strong>Tip:</strong> Click each quest below to view details and earn +15 XP! Unlock all skills with 90 XP total!</p>
+  </div>
+
+  <!-- WORK EXPERIENCE - INTERACTIVE QUESTS -->
+  <div class="card">
+    <h2><i class="fas fa-scroll"></i> Quest Log 📜</h2>
+    <p style="margin-bottom: 1rem;">✨ <strong>Click any quest to expand and earn +15 XP!</strong> Then click "Complete Quest" when you've mastered that role for extra rewards!</p>
+    <div class="quest-container" id="questContainer">
+      <!-- Quest 1: Current Active -->
+      <div class="quest-card" data-quest="sme" data-viewed="false">
+        <div class="quest-header">
+          <div>
+            <span class="quest-title">⚡ Subject Matter Expert (SME) - TPIA</span>
+            <div style="font-size: 0.8rem; color: #94a3b8;">Gexel Telecom</div>
+          </div>
+          <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center;">
+            <span class="quest-date">Mar 2026 - Present</span>
+            <span class="quest-status status-active" id="sme-status">▶ ACTIVE QUEST</span>
+            <button class="complete-quest-btn" data-quest="sme" id="sme-complete-btn">✅ Complete Quest (+20 XP)</button>
+          </div>
+        </div>
+        <div class="quest-body" id="sme-body">
+          <ul>
+            <li>Act as escalation point for complex network, authentication, and connectivity incidents</li>
+            <li>Troubleshoot VPN, DNS, and access-related issues across enterprise environments</li>
+            <li>Maintain SLA compliance of <strong>95% or higher</strong> by resolving high-priority incidents</li>
+            <li>Collaborate with NOC teams to reduce repeat faults and improve incident response</li>
+            <li>Document solutions to enhance knowledge base and support operational continuity</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="quest-card" data-quest="manager" data-viewed="false">
+        <div class="quest-header">
+          <div>
+            <span class="quest-title">🏆 Technical Manager - TPIA</span>
+            <div style="font-size: 0.8rem; color: #94a3b8;">Gexel Telecom</div>
+          </div>
+          <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center;">
+            <span class="quest-date">Oct 2025 - Feb 2026</span>
+            <span class="quest-status" id="manager-status">📖 NOT VIEWED</span>
+            <button class="complete-quest-btn" data-quest="manager" id="manager-complete-btn">✅ Complete Quest (+20 XP)</button>
+          </div>
+        </div>
+        <div class="quest-body" id="manager-body">
+          <ul>
+            <li>Led a team of technicians supporting network infrastructure and customer provisioning</li>
+            <li>Improved incident resolution time through optimized escalation workflows</li>
+            <li>Mentored team members on troubleshooting, network diagnostics, and ITSM practices</li>
+            <li>Implemented process improvements that reduced repeat technical faults and downtime</li>
+            <li><strong>Achievement:</strong> Promoted from Technician to Manager in 6 months</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="quest-card" data-quest="tech" data-viewed="false">
+        <div class="quest-header">
+          <div>
+            <span class="quest-title">🔧 Technician - TPIA</span>
+            <div style="font-size: 0.8rem; color: #94a3b8;">Gexel Telecom</div>
+          </div>
+          <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center;">
+            <span class="quest-date">May 2025 - Sep 2025</span>
+            <span class="quest-status" id="tech-status">📖 NOT VIEWED</span>
+            <button class="complete-quest-btn" data-quest="tech" id="tech-complete-btn">✅ Complete Quest (+20 XP)</button>
+          </div>
+        </div>
+        <div class="quest-body" id="tech-body">
+          <ul>
+            <li>Diagnosed and resolved DSL and Fiber network issues, ensuring high service uptime</li>
+            <li>Managed provisioning for <strong>100+ users per month</strong>, including authentication and access setup</li>
+            <li>Performed detailed root cause analysis and escalated complex incidents</li>
+            <li>Maintained accurate ITSM records for incident tracking and compliance</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="quest-card" data-quest="nrf" data-viewed="false">
+        <div class="quest-header">
+          <div>
+            <span class="quest-title">💻 IT Service Desk Analyst</span>
+            <div style="font-size: 0.8rem; color: #94a3b8;">Norton Rose Fulbright</div>
+          </div>
+          <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center;">
+            <span class="quest-date">Mar 2024 - Feb 2025</span>
+            <span class="quest-status" id="nrf-status">📖 NOT VIEWED</span>
+            <button class="complete-quest-btn" data-quest="nrf" id="nrf-complete-btn">✅ Complete Quest (+20 XP)</button>
+          </div>
+        </div>
+        <div class="quest-body" id="nrf-body">
+          <ul>
+            <li>Delivered 1st and 2nd line support in a global enterprise environment</li>
+            <li>Administered Active Directory (users, permissions, access control)</li>
+            <li>Supported Microsoft 365, VPN access, and endpoint security tools</li>
+            <li>Resolved <strong>30+ tickets per day</strong>, consistently meeting SLA targets</li>
+            <li>Troubleshot authentication, system access, and connectivity issues</li>
+            <li><strong>Achievement:</strong> Top Performer - Technical Support Excellence (2025)</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="quest-card" data-quest="intern" data-viewed="false">
+        <div class="quest-header">
+          <div>
+            <span class="quest-title">🐍 Software Developer Intern</span>
+            <div style="font-size: 0.8rem; color: #94a3b8;">Hub Parking Technology</div>
+          </div>
+          <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center;">
+            <span class="quest-date">Mar 2025 - May 2025</span>
+            <span class="quest-status" id="intern-status">📖 NOT VIEWED</span>
+            <button class="complete-quest-btn" data-quest="intern" id="intern-complete-btn">✅ Complete Quest (+20 XP)</button>
+          </div>
+        </div>
+        <div class="quest-body" id="intern-body">
+          <ul>
+            <li>Developed and tested Python-based modules, improving application stability</li>
+            <li>Assisted in debugging and implementing enhancements for enterprise systems</li>
+            <li>Produced technical documentation to support development and support teams</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STATS & BADGES -->
+  <div class="card">
+    <h2><i class="fas fa-chart-line"></i> Player Stats</h2>
+    <div class="stats-grid">
+      <div class="stat-box">
+        <div class="stat-number">95%</div>
+        <div>SLA Compliance</div>
+        <div class="progress-bar"><div class="progress-fill" style="width: 95%"></div></div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-number">30+</div>
+        <div>Tickets/Day Resolved</div>
+        <div class="progress-bar"><div class="progress-fill" style="width: 90%"></div></div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-number">100+</div>
+        <div>Users Provisioned/Month</div>
+        <div class="progress-bar"><div class="progress-fill" style="width: 100%"></div></div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-number">2+</div>
+        <div>Years Experience</div>
+        <div class="progress-bar"><div class="progress-fill" style="width: 100%"></div></div>
+      </div>
+    </div>
+
+    <h2 style="margin-top: 1.5rem;"><i class="fas fa-medal"></i> Achievement Badges 🏅</h2>
+    <div class="badges-grid">
+      <div class="badge-item"><i class="fas fa-rocket"></i> 6-Month Promotion</div>
+      <div class="badge-item"><i class="fas fa-trophy"></i> Top Performer 2025</div>
+      <div class="badge-item"><i class="fas fa-users"></i> 100+ Users/Month</div>
+      <div class="badge-item"><i class="fas fa-chart-line"></i> 95%+ SLA Champion</div>
+      <div class="badge-item"><i class="fas fa-user-graduate"></i> Student Rep 2021-2022</div>
+    </div>
+  </div>
+
+  <!-- CERTIFICATIONS, EDUCATION, LANGUAGES -->
+  <div class="info-grid">
+    <div class="info-box">
+      <h3><i class="fas fa-graduation-cap"></i> Education</h3>
+      <ul>
+        <li><strong>🎓 Bachelor of Science in IT</strong><br>Richfield Graduate Institute | 2021-2023</li>
+        <li><strong>📖 National Senior Certificate</strong><br>Parkhill Secondary School | 2016-2020</li>
+      </ul>
+    </div>
+    <div class="info-box">
+      <h3><i class="fas fa-certificate"></i> Certifications</h3>
+      <ul>
+        <li>📊 FET Certificate in Project Management</li>
+        <li>⚙️ Certificate in Business Process Operations</li>
+        <li>🔐 CompTIA Security+ <em>(In Progress)</em></li>
+        <li>☁️ Microsoft Azure Fundamentals AZ-900 <em>(In Progress)</em></li>
+      </ul>
+    </div>
+    <div class="info-box">
+      <h3><i class="fas fa-language"></i> Languages</h3>
+      <ul>
+        <li>🇬🇧 English - Fluent</li>
+        <li>🇿🇦 IsiZulu - Fluent</li>
+        <li>🇿🇦 Afrikaans - Intermediate</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- EMOJI RAIN -->
+  <div class="card">
+    <h2><i class="fas fa-smile"></i> Drop a Reaction! 🎮</h2>
+    <div class="reaction-area">
+      <div class="reaction-buttons">
+        <button class="reaction-btn" data-emoji="👍">👍</button>
+        <button class="reaction-btn" data-emoji="🚀">🚀</button>
+        <button class="reaction-btn" data-emoji="🔥">🔥</button>
+        <button class="reaction-btn" data-emoji="💡">💡</button>
+        <button class="reaction-btn" data-emoji="🎮">🎮</button>
+        <button class="reaction-btn" data-emoji="⚡">⚡</button>
+      </div>
+      <p style="margin-top: 1rem;">Click any emoji — watch them float! ✨</p>
+    </div>
+  </div>
+
+  <!-- CONTACT BUTTONS -->
+  <div class="controller-section">
+    <a href="https://wa.me/27687373936?text=Hi%20Ndumiso%2C%20I%20saw%20your%20interactive%20resume%20and%20I'd%20love%20to%20connect%21" class="controller-link" target="_blank">
+      <i class="fab fa-whatsapp"></i> WhatsApp Me
+    </a>
+    <a href="https://www.linkedin.com/in/ndumisondawonde" class="controller-link" target="_blank">
+      <i class="fab fa-linkedin"></i> LinkedIn
+    </a>
+    <a href="mailto:ndu.workmail@gmail.com" class="controller-link">
+      <i class="fas fa-envelope"></i> Email Me
+    </a>
+  </div>
+
+  <footer>
+    <i class="fas fa-gamepad"></i> Still curious. Still learning. Still choosing servers over stethoscopes. 🎮<br>
+    <small>✨ Click quests to view details (+15 XP each) ✨ Complete quests for +20 XP ✨ Unlock all skills with 90 XP! ✨</small>
+  </footer>
+</div>
+
+<script>
+  // Game State
+  let xp = 0;
+  const unlockedSkills = new Set();
+  const viewedQuests = new Set();
+  const completedQuests = new Set();
+  
+  // Total XP needed for all skills: 20+25+15+20+10 = 90 XP
+  // There are 5 quests to view (75 XP) + starting XP (15) = 90 XP exactly!
+  
+  // Update XP Display
+  function updateXPDisplay() {
+    document.getElementById('xpDisplay').innerHTML = `⭐ XP: ${xp}`;
+  }
+  
+  // Show Notification
+  function showNotification(message, type = 'success') {
+    const colors = {
+      success: '#22c55e',
+      error: '#ef4444',
+      info: '#facc15'
+    };
+    const notification = document.createElement('div');
+    notification.className = 'notification';
+    notification.style.background = colors[type];
+    notification.style.color = type === 'info' ? '#0f172a' : 'white';
+    notification.innerHTML = message;
+    document.body.appendChild(notification);
+    setTimeout(() => notification.remove(), 2500);
+  }
+  
+  // Create Floating Emoji
+  function createFloatingEmoji(emoji) {
+    for (let i = 0; i < 3; i++) {
+      setTimeout(() => {
+        const floating = document.createElement('div');
+        floating.className = 'floating-emoji';
+        floating.textContent = emoji;
+        floating.style.left = Math.random() * window.innerWidth + 'px';
+        floating.style.top = window.innerHeight - 50 + 'px';
+        document.body.appendChild(floating);
+        setTimeout(() => floating.remove(), 1000);
+      }, i * 100);
+    }
+  }
+  
+  // Unlock Skill Function
+  function unlockSkill(skillId, xpCost, btn, header, details) {
+    if (unlockedSkills.has(skillId)) {
+      showNotification('✅ Skill already unlocked!', 'info');
+      return;
+    }
+    
+    if (xp >= xpCost) {
+      xp -= xpCost;
+      unlockedSkills.add(skillId);
+      updateXPDisplay();
+      
+      // Update UI
+      header.classList.remove('locked');
+      header.classList.add('unlocked');
+      details.classList.add('show');
+      
+      const nameSpan = header.querySelector('.skill-name');
+      nameSpan.innerHTML = nameSpan.innerHTML.replace('🔒', '🔓').replace('fas fa-lock', 'fas fa-unlock-alt');
+      
+      btn.textContent = '✅ UNLOCKED';
+      btn.classList.add('unlocked');
+      btn.disabled = true;
+      
+      createFloatingEmoji('🔓');
+      showNotification(`🎉 Skill unlocked! -${xpCost} XP`, 'success');
+    } else {
+      const needed = xpCost - xp;
+      showNotification(`⚠️ Need ${needed} more XP! Click on quests to view details and earn XP!`, 'error');
+    }
+  }
+  
+  // View Quest (earn XP)
+  function viewQuest(questId, statusSpan, card) {
+    if (viewedQuests.has(questId)) return;
+    
+    viewedQuests.add(questId);
+    xp += 15;
+    updateXPDisplay();
+    
+    if (statusSpan) {
+      statusSpan.textContent = '👁️ VIEWED';
+      statusSpan.style.background = '#facc15';
+      statusSpan.style.color = '#0f172a';
+    }
+    
+    createFloatingEmoji('📖');
+    showNotification(`✨ +15 XP! You explored ${questId.toUpperCase()} quest!`, 'success');
+  }
+  
+  // Complete Quest Function
+  function completeQuest(questId, btn, statusSpan) {
+    if (completedQuests.has(questId)) {
+      showNotification('✅ Quest already completed!', 'info');
+      return;
+    }
+    
+    // Must view first
+    if (!viewedQuests.has(questId)) {
+      showNotification('⚠️ Click the quest to view details first!', 'error');
+      return;
+    }
+    
+    completedQuests.add(questId);
+    xp += 20;
+    updateXPDisplay();
+    
+    // Update UI
+    btn.textContent = '✅ COMPLETED';
+    btn.classList.add('disabled');
+    btn.disabled = true;
+    
+    if (statusSpan) {
+      statusSpan.textContent = '✅ COMPLETED';
+      statusSpan.classList.remove('status-active');
+      statusSpan.classList.add('status-complete');
+    }
+    
+    createFloatingEmoji('🎉');
+    createFloatingEmoji('⭐');
+    showNotification(`✨ Quest completed! +20 XP ✨`, 'success');
+  }
+  
+  // Toggle Quest Body (click to expand)
+  function toggleQuestBody(bodyElement, questId, statusSpan, card) {
+    const wasClosed = !bodyElement.classList.contains('open');
+    bodyElement.classList.toggle('open');
+    
+    // If opening and not viewed, award XP
+    if (wasClosed && !viewedQuests.has(questId)) {
+      viewQuest(questId, statusSpan, card);
+    }
+  }
+  
+  // Setup all interactions
+  function setupInteractions() {
+    // Skill Unlock Buttons
+    const skillBtns = document.querySelectorAll('.unlock-btn');
+    skillBtns.forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const skillId = btn.getAttribute('data-skill');
+        const skillItem = document.querySelector(`.skill-item[data-skill="${skillId}"]`);
+        const xpCost = parseInt(skillItem.getAttribute('data-xp'));
+        const header = document.getElementById(`skill-${skillId}-header`);
+        const details = document.getElementById(`skill-${skillId}-details`);
+        unlockSkill(skillId, xpCost, btn, header, details);
+      });
+    });
+    
+    // Quest interactions
+    const quests = ['sme', 'manager', 'tech', 'nrf', 'intern'];
+    quests.forEach(questId => {
+      const btn = document.getElementById(`${questId}-complete-btn`);
+      const statusSpan = document.getElementById(`${questId}-status`);
+      const card = document.querySelector(`.quest-card[data-quest="${questId}"]`);
+      const body = document.getElementById(`${questId}-body`);
+      
+      if (btn) {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          completeQuest(questId, btn, statusSpan);
+        });
+      }
+      
+      if (card && body) {
+        card.addEventListener('click', (e) => {
+          if (e.target.tagName === 'BUTTON') return;
+          toggleQuestBody(body, questId, statusSpan, card);
+        });
+      }
+    });
+    
+    // Emoji Rain
+    const reactionBtns = document.querySelectorAll('.reaction-btn');
+    reactionBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const emoji = btn.getAttribute('data-emoji');
+        createFloatingEmoji(emoji);
+        for (let i = 0; i < 5; i++) {
+          setTimeout(() => createFloatingEmoji(emoji), i * 80);
+        }
+      });
+    });
+  }
+  
+  // Animate stat bars on load
+  setTimeout(() => {
+    document.querySelectorAll('.progress-fill').forEach(bar => {
+      const width = bar.style.width;
+      bar.style.width = '0%';
+      setTimeout(() => {
+        bar.style.width = width;
+      }, 200);
+    });
+  }, 500);
+  
+  // Give starting XP
+  xp = 15;
+  updateXPDisplay();
+  
+  // Initialize
+  setupInteractions();
+  showNotification('🎮 Welcome! Click any quest to view details and earn XP! Unlock all skills with 90 XP!', 'info');
+</script>
+</body>
+</html>
